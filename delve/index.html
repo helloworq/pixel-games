@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black">
+  <title>深渊寻宝</title>
+  <style>
+    html, body { margin: 0; height: 100%; background: #000; overflow: hidden; -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; }
+    #screen { position: fixed; inset: 0; width: 100%; height: 100%; display: block; touch-action: none; }
+    #ui {
+      position: absolute; left: 0; top: 0; width: 640px; height: 360px; transform-origin: 0 0; pointer-events: none;
+      font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans SC", sans-serif; color: #e8e4d8; font-size: 11px;
+    }
+    #ui.active { pointer-events: auto; }
+    .screen { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; background: rgba(0, 0, 0, 0.45); }
+    .ico { display: inline-block; vertical-align: middle; image-rendering: pixelated; background-image: url('../DungeonCrawl_ProjectUtumnoTileset.png'); background-repeat: no-repeat; }
+    button {
+      font: inherit; font-weight: bold; color: #f0ead8; background: linear-gradient(#45455e, #33334a);
+      border: 1px solid #66668a; border-radius: 5px; padding: 5px 12px; cursor: pointer; min-width: 80px;
+    }
+    button:hover { background: linear-gradient(#56567a, #3f3f5c); border-color: #9a9ac8; }
+    button.primary { background: linear-gradient(#7a6020, #5a4410); border-color: #c8a040; color: #ffe8a0; }
+    button.primary:hover { background: linear-gradient(#94742a, #6a5218); }
+    button.small { min-width: 0; padding: 4px 8px; font-size: 10px; }
+    h2 { margin: 0 0 8px; font-size: 18px; color: #ffd980; text-shadow: 1px 1px 0 #000; }
+    p { margin: 5px 0; line-height: 1.5; }
+    a { color: #9ac8ff; }
+    .muted { color: #8a8aa0; }
+    .gold { color: #ffe070 !important; }
+    .red { color: #ff6060 !important; }
+    .row { display: flex; gap: 10px; justify-content: center; margin-top: 10px; }
+    .panel {
+      background: rgba(20, 18, 30, 0.95); border: 2px solid #5a4a2a; border-radius: 8px; padding: 12px 16px;
+      box-shadow: 0 0 0 1px #000, 0 8px 30px rgba(0, 0, 0, 0.7); text-align: center; box-sizing: border-box;
+    }
+    .panel.narrow { width: 340px; }
+    .panel.wide { width: 560px; }
+    .title-wrap { text-align: center; }
+    .logo { font-size: 46px; font-weight: 900; color: #ffcf5a; letter-spacing: 8px; text-shadow: 3px 3px 0 #5a1a08, 0 0 24px rgba(255, 160, 40, 0.5); }
+    .subtitle { color: #c8b898; letter-spacing: 4px; margin-bottom: 14px; }
+    .seedrow { display: flex; gap: 6px; justify-content: center; margin-bottom: 10px; }
+    .seedrow input {
+      font: inherit; font-weight: bold; font-size: 13px; letter-spacing: 1px; width: 150px; text-align: center;
+      background: #12121c; color: #ffe8a0; border: 1px solid #66668a; border-radius: 4px; padding: 4px 6px;
+    }
+    .menu { display: flex; flex-direction: column; gap: 6px; align-items: center; }
+    .menu button { width: 170px; font-size: 13px; padding: 6px; }
+    .records { margin-top: 12px; color: #c8b898; }
+    .foot { margin-top: 8px; color: #8a8aa0; font-size: 10px; line-height: 1.6; }
+    .help { display: grid; grid-template-columns: 1fr 1fr; gap: 4px 16px; text-align: left; margin: 6px 0 10px; }
+    .help b { color: #ffd980; }
+    .score { font-size: 34px; font-weight: 900; color: #ffe070; text-shadow: 2px 2px 0 #5a3a08; }
+    .score .new { font-size: 11px; color: #ff8060; margin-left: 6px; vertical-align: super; }
+    .lootlist { max-height: 96px; overflow-y: auto; margin: 6px 0; }
+    .loot { display: flex; align-items: center; gap: 6px; padding: 1px 4px; }
+    .loot .nm { flex: 1; text-align: left; }
+    .loot b { color: #ffe070; }
+    .summary { display: grid; grid-template-columns: 1fr 1fr; gap: 3px 14px; margin: 8px 0; text-align: left; }
+    .summary div { display: flex; justify-content: space-between; border-bottom: 1px solid #333348; padding: 1px 0; }
+    .summary b { color: #ffe8a0; }
+  </style>
+</head>
+<body>
+  <canvas id="screen"></canvas>
+  <div id="ui"></div>
+  <script src="../shared/touch.js"></script>
+  <script src="js/rng.js"></script>
+  <script src="js/assets.js"></script>
+  <script src="js/audio.js"></script>
+  <script src="js/data.js"></script>
+  <script src="js/worldgen.js"></script>
+  <script src="js/sim.js"></script>
+  <script src="js/light.js"></script>
+  <script src="js/render.js"></script>
+  <script src="js/input.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>

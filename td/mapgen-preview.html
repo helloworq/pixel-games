@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <title>地图生成器预览</title>
+  <style>
+    body { margin: 0; background: #1a1a22; color: #ddd; font: 13px "Microsoft YaHei", sans-serif; }
+    header { padding: 10px 16px; display: flex; gap: 10px; align-items: center; flex-wrap: wrap; background: #262634; }
+    input, select, button { font: inherit; padding: 4px 8px; background: #33334a; color: #eee; border: 1px solid #555; border-radius: 4px; }
+    button { cursor: pointer; }
+    #grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(480px, 1fr)); gap: 14px; padding: 14px; }
+    figure { margin: 0; background: #262634; padding: 8px; border-radius: 6px; }
+    canvas { width: 100%; image-rendering: pixelated; display: block; }
+    figcaption { margin-top: 6px; font-size: 12px; color: #aaa; }
+    .bad { color: #ff8080; }
+  </style>
+</head>
+<body>
+  <header>
+    <b>地图生成器预览</b>
+    类型 <select id="type"><option value="path">路线型</option><option value="maze">迷宫型</option></select>
+    入口 <select id="ent"><option>1</option><option>2</option></select>
+    主题 <select id="theme"><option value="grass">荒野</option><option value="cave">洞窟</option><option value="hell">炼狱</option></select>
+    种子前缀 <input id="seed" value="PREVIEW">
+    <button id="go">重新生成</button>
+    <label><input type="checkbox" id="cov"> 显示覆盖热度</label>
+  </header>
+  <div id="grid"></div>
+  <script src="js/rng.js"></script>
+  <script src="js/assets.js"></script>
+  <script src="js/mapgen.js"></script>
+  <script src="js/maprender.js"></script>
+  <script>
+    const $ = id => document.getElementById(id);
+    let batch = 0;
+    function render() {
+      batch++;
+      const grid = $('grid');
+      grid.innerHTML = '';
+      for (let i = 0; i < 12; i++) {
+        const seed = `${$('seed').value}-${batch}-${i}`;
+        const t0 = performance.now();
+        const map = generateMap($('type').value, seed, { entrances: Number($('ent').value), theme: $('theme').value });
+        const ms = (performance.now() - t0).toFixed(1);
+        const cv = document.createElement('canvas');
+        cv.width = MAP_W * TILE;
+        cv.height = MAP_H * TILE;
+        const c = cv.getContext('2d');
+        drawMap(c, map, 0);
+        if ($('cov').checked) {
+          for (let y = 0; y < MAP_H; y++) for (let x = 0; x < MAP_W; x++) {
+            const cell = map.cells[cid(x, y)];
+            if (cell.t !== T_GROUND || !cell.cov) continue;
+            c.fillStyle = `rgba(255,${255 - cell.cov * 15},0,${Math.min(0.75, cell.cov / 18)})`;
+            c.fillRect(x * TILE, y * TILE, TILE, TILE);
+            c.fillStyle = '#000';
+            c.fillText(cell.cov, x * TILE + 12, y * TILE + 20);
+          }
+        }
+        for (const r of map.routes) {
+          c.strokeStyle = 'rgba(255,60,60,0.5)';
+          c.lineWidth = 2;
+          c.beginPath();
+          r.points.forEach((p, k) => (k ? c.lineTo(p.x, p.y) : c.moveTo(p.x, p.y)));
+          c.stroke();
+        }
+        const fig = document.createElement('figure');
+        const cap = document.createElement('figcaption');
+        cap.innerHTML = `${seed} · ${JSON.stringify(map.score)} · ${ms}ms` + (map.score.ok ? '' : ' <span class="bad">（未达标，取最优）</span>');
+        fig.append(cv, cap);
+        grid.append(fig);
+      }
+    }
+    imagesReady().then(render);
+    $('go').onclick = render;
+    ['type', 'ent', 'theme', 'cov'].forEach(id => ($(id).onchange = render));
+  </script>
+</body>
+</html>

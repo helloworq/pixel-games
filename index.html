@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black">
+  <title>像素小游戏合集</title>
+  <style>
+    * { box-sizing: border-box; }
+    html, body { margin: 0; min-height: 100%; background: #0c0b12; color: #e8e4d8; font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans SC", sans-serif; }
+    body { display: flex; flex-direction: column; align-items: center; padding: 28px 16px 40px; }
+    h1 { margin: 0; font-size: 34px; letter-spacing: 6px; color: #ffcf5a; text-shadow: 3px 3px 0 #5a1a08, 0 0 20px rgba(255, 160, 40, 0.4); }
+    .sub { color: #8a8aa0; margin: 8px 0 26px; font-size: 13px; }
+    .list { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(240px, 100%), 1fr)); gap: 16px; width: 100%; max-width: 900px; }
+    a.card > div:last-child { min-width: 0; }
+    a.card {
+      display: flex; gap: 14px; align-items: center; padding: 16px; border-radius: 10px; text-decoration: none; color: inherit;
+      background: linear-gradient(#24223a, #18172a); border: 1px solid #45456a; transition: transform 0.1s, border-color 0.1s;
+    }
+    a.card:hover, a.card:active { transform: translateY(-2px); border-color: #ffd060; }
+    .ico {
+      width: 64px; height: 64px; flex-shrink: 0; image-rendering: pixelated; border-radius: 8px; background-color: #0c0b12;
+      background-image: url('DungeonCrawl_ProjectUtumnoTileset.png'); background-repeat: no-repeat; background-size: 4096px 3072px;
+    }
+    .hero { background-image: url('texture.png'); background-size: 1570px 1554px; background-position: -318px -380px; }
+    .name { font-size: 18px; font-weight: bold; color: #ffd980; }
+    .desc { font-size: 12px; color: #b8b4a8; margin-top: 4px; line-height: 1.5; }
+    .tip { margin-top: 26px; font-size: 12px; color: #8a8aa0; text-align: center; line-height: 1.8; }
+  </style>
+</head>
+<body>
+  <h1>像素小游戏合集</h1>
+  <div class="sub">电脑用键盘鼠标，手机横屏触屏游玩</div>
+  <div class="list">
+    <a class="card" href="platformer/index.html">
+      <div class="ico hero"></div>
+      <div><div class="name">地牢冒险者</div><div class="desc">2D 横版动作闯关：二段跳、三连斩、射箭，击败炎龙逃出地牢。</div></div>
+    </a>
+    <a class="card" href="td/index.html">
+      <div class="ico" style="background-position: -1792px -704px"></div>
+      <div><div class="name">地牢守卫</div><div class="desc">随机地图塔防 Roguelike：路线 / 迷宫两种地图，冒险与无尽模式。</div></div>
+    </a>
+    <a class="card" href="delve/index.html">
+      <div class="ico" style="background-position: -2752px -2880px"></div>
+      <div><div class="name">深渊寻宝</div><div class="desc">随机地底挖掘探险：在黑暗中挖掘、寻宝，限时从传送门撤离。</div></div>
+    </a>
+  </div>
+  <div class="tip">手机上请横屏游玩 · iPhone 可在 Safari 中「添加到主屏幕」以全屏打开</div>
+</body>
+</html>
